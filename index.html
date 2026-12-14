@@ -233,6 +233,18 @@ label.f{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
 .pz .hf.act::after{content:"";position:absolute;inset:-3%;border-radius:50%;border:3px solid var(--or);opacity:.9}
 .pz .hf.L.act::after{clip-path:inset(0 50% 0 0)}.pz .hf.R.act::after{clip-path:inset(0 0 0 50%)}
 .pz.whole .hf.act::after{display:none}
+.cuts{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.cuts line{stroke-linecap:round;fill:none}
+.cuts .sh{stroke:oklch(0.2 0.03 40 / .38);stroke-width:1.2}
+.cuts .ln{stroke:oklch(0.99 0.01 85 / .95);stroke-width:.55}
+.cuts .hub{fill:oklch(0.99 0.01 85 / .95)}
+.cuts.draw{animation:twist .7s cubic-bezier(.2,.8,.2,1)}
+.cuts.draw line{stroke-dasharray:1;stroke-dashoffset:1;animation:cut .45s cubic-bezier(.4,0,.2,1) forwards;animation-delay:calc(var(--i) * 40ms + .12s)}
+@keyframes cut{to{stroke-dashoffset:0}}
+@keyframes twist{from{transform:rotate(-24deg)}}
+@media (prefers-reduced-motion:reduce){.cuts.draw line{stroke-dashoffset:0}}
+.cutbtn{position:absolute;right:16px;top:52px;z-index:2;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--sf);font-weight:700;font-size:13px;color:var(--mut)}
+.cutbtn[aria-pressed=true]{background:var(--or);color:var(--on-or);border-color:transparent}
 .in-up>*{animation:inUp .42s cubic-bezier(.2,.8,.2,1)}
 .in-down>*{animation:inDown .42s cubic-bezier(.2,.8,.2,1)}
 @keyframes inUp{from{transform:translateY(55%) rotate(-25deg);opacity:0}}
@@ -574,6 +586,14 @@ const P=[
 
 const MASSAS=['Tradicional','Fina'];
 const SCALE={broto:.6,p:.7,m:.79,g:.87,gg:.94,big:1};
+const CUTS={broto:4,p:6,m:8,g:8,gg:12,big:16}; // fatias desenhadas por tamanho
+let SHOWCUTS=true;try{SHOWCUTS=localStorage.getItem('fm_cuts')!=='false'}catch(e){}
+function cutsSVG(size,draw){
+  const n=CUTS[size]||8;let l='';
+  for(let i=0;i<n;i++){const a=(-90+i*360/n)*Math.PI/180,x=(50+44*Math.cos(a)).toFixed(2),y=(50+44*Math.sin(a)).toFixed(2);
+    l+=`<line class="sh" x1="50" y1="50" x2="${x}" y2="${y}" pathLength="1" style="--i:${i}"/><line class="ln" x1="50" y1="50" x2="${x}" y2="${y}" pathLength="1" style="--i:${i}"/>`}
+  return `<svg class="cuts ${draw?'draw':''}" viewBox="0 0 100 100" aria-hidden="true">${l}<circle cx="50" cy="50" r=".9" class="hub"/></svg>`;
+}
 const ICON={ // ícones dos adicionais (traço 1.8, combina com Figtree 600)
   queijo:'<path d="M3 16.5 19 7l2 9.5Z" fill="oklch(0.88 0.13 90)" stroke="oklch(0.55 0.1 70)"/><circle cx="12" cy="14" r="1.3" fill="oklch(0.7 0.12 75)"/><circle cx="17" cy="13.5" r="1" fill="oklch(0.7 0.12 75)"/>',
   bacon:'<path d="M3 9c3-3 5 3 9 0s6 3 9 0M3 15c3-3 5 3 9 0s6 3 9 0" stroke="oklch(0.55 0.17 25)" stroke-width="3.2"/><path d="M3 9c3-3 5 3 9 0s6 3 9 0M3 15c3-3 5 3 9 0s6 3 9 0" stroke="oklch(0.92 0.04 60)" stroke-width="1"/>',
@@ -734,7 +754,9 @@ function stageHTML(anim){
   h+=`<div class="pzw" id="pzw"><div class="pz ${two?'':'whole'} ${anim==='open'?'spinin':''}" style="transform:scale(${sc})">`;
   if(two)h+=`<div class="hf L ${st.slot===0?'act':''} ${ani(0)}" data-h="0">${flavorVis(f[0])}</div><div class="hf R ${st.slot===1?'act':''} ${ani(1)}" data-h="1">${flavorVis(f[1])}</div><span class="seam"></span>`;
   else h+=`<div class="hf ${ani(0)}" data-h="0">${flavorVis(f[0]||(p.img||p.art?p:null))||`<div style="position:absolute;inset:0;display:grid;place-items:center">${visual(p)}</div>`}</div>`;
+  if(SHOWCUTS)h+=cutsSVG(st.size,anim==='open'||(anim&&(anim.size||anim.cuts)));
   h+=`</div></div>`;
+  h+=`<button type="button" class="cutbtn" id="bCuts" aria-pressed="${SHOWCUTS}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg>${CUTS[st.size]} fatias</button>`;
   if(!lockFlavor&&f[0]||two)h+=`<div class="swipe-hint"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 4v16M7 9l5-5 5 5M7 15l5 5 5-5"/></svg>${two?'Deslize cada metade para cima ou para baixo':'Deslize a pizza para trocar o sabor'}</div>`;
   // tamanhos em arco
   const lock=p.combo||p.promo,N=SIZES.length,cur=SIZES[sIdx(st.size)];
@@ -818,7 +840,8 @@ $('#bBody').addEventListener('change',e=>{const t=e.target;if(t.name==='opt'){B.
 $('#bBody').addEventListener('input',e=>{if(e.target.id==='bObs')B.obs=e.target.value});
 $('#bBody').addEventListener('click',e=>{
   const g=k=>e.target.closest(`[data-${k}]`);let el;
-  if(el=g('size')){B.size=el.dataset.size;if(SIZES[sIdx(B.size)].max<2&&B.n===2){B.n=1;B.fl=B.fl.slice(0,1);B.slot=0}rerender();return}
+  if(el=g('size')){B.size=el.dataset.size;if(SIZES[sIdx(B.size)].max<2&&B.n===2){B.n=1;B.fl=B.fl.slice(0,1);B.slot=0}rerender({size:1});return}
+  if(e.target.closest('#bCuts')){SHOWCUTS=!SHOWCUTS;store.set('fm_cuts',SHOWCUTS);rerender({cuts:1});return}
   if(el=g('n')){B.n=+el.dataset.n;if(B.n===1){B.fl=B.fl.slice(0,1);B.slot=0}else{const pool=poolOf(B);if(!B.fl[1])B.fl[1]=pool.find(x=>x.id!==B.fl[0]).id;B.slot=1}rerender({slot:B.n===2?1:0,dir:1});return}
   if(el=g('slot')){B.slot=+el.dataset.slot;rerender();return}
   if(el=g('f')){const id=el.dataset.f;if(setFlavor(B.slot,id,1)&&B.n===2&&B.slot===0&&!B.fl[1]){B.slot=1;rerender()}$('#pzw')?.scrollIntoView({block:'nearest',behavior:'smooth'});return}
