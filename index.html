@@ -279,10 +279,11 @@ label.f{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
 .lineup img{height:100%;width:auto;max-width:34%;object-fit:contain;filter:drop-shadow(0 8px 10px oklch(0.25 0.05 40 / .18))}
 .ph .lineup{padding:10% 6% 4%;gap:5%}
 .ph .lineup img{max-width:34%}
-.lineup.big{height:min(300px,70vw);padding:0 0 6px;gap:4%;margin-top:18px}
-.lineup.big button{border:0;background:none;padding:0;height:100%;display:flex;align-items:flex-end;opacity:.38;filter:grayscale(.35);transform:translateY(0);transition:opacity .3s,filter .3s,transform .35s cubic-bezier(.2,.8,.2,1)}
-.lineup.big button img{height:100%;max-width:none;width:auto}
-.lineup.big button[aria-pressed=true]{opacity:1;filter:none;transform:translateY(-10px) scale(1.04)}
+.lineup.big{--H:min(280px,64vw);height:calc(var(--H) + 14px);width:100%;padding:14px 0 0;gap:12px;margin-top:12px;display:flex;align-items:flex-end;justify-content:center}
+.lineup.big button{-webkit-appearance:none;appearance:none;flex:0 0 auto;display:block;height:calc(var(--H) * var(--h) / 100);border:0;background:none;padding:0;margin:0;opacity:.38;-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0);transition:opacity .3s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.lineup.big button img{display:block;height:100%;width:auto;max-width:none;filter:none;-webkit-user-drag:none}
+.lineup.big button[aria-pressed=true]{opacity:1;-webkit-transform:translate3d(0,-10px,0);transform:translate3d(0,-10px,0)}
+.lineup.big button[aria-pressed=true] img{filter:drop-shadow(0 10px 12px oklch(0.25 0.05 40 / .22))}
 .lineup.big.pop button[aria-pressed=true] img{animation:popUp .45s cubic-bezier(.2,1.4,.4,1)}
 @keyframes popUp{from{transform:translateY(16px) scale(.9)}}
 .ph .brand{position:absolute;right:0;top:0;width:36px;height:36px;border-radius:10px;object-fit:cover;box-shadow:0 2px 6px oklch(0.2 0.02 30 / .18)}
@@ -562,7 +563,7 @@ const P=[
   {id:'sukita-uva',c:'bebidas',n:'Sukita Uva',d:'Refrigerante de uva com suco. Lata ou garrafa de 2 L.',logo:'sukita-uva-logo',vol:[{id:'350',n:'Lata 350 ml',img:'bebidas/sukita-uva-350',price:6,h:52},{id:'2l',n:'Garrafa 2 L',img:'bebidas/sukita-uva-2l',price:12,h:100}]},
   {id:'sukita-laranja',c:'bebidas',n:'Sukita Laranja',d:'Refrigerante de laranja com suco. Lata, 1 L ou 2 L.',logo:'sukita-laranja-logo',vol:[{id:'350',n:'Lata 350 ml',img:'bebidas/sukita-laranja-350',price:6,h:52},{id:'1l',n:'Garrafa 1 L',img:'bebidas/sukita-laranja-1l',price:8,h:78},{id:'2l',n:'Garrafa 2 L',img:'bebidas/sukita-laranja-2l',price:12,h:100}]},
   {id:'soda',c:'bebidas',n:'Soda Limonada Antarctica',d:'Refrigerante de limão. Lata, 1 L ou 2 L.',logo:'soda-logo',vol:[{id:'350',n:'Lata 350 ml',img:'bebidas/soda-350',price:6,h:52},{id:'1l',n:'Garrafa 1 L',img:'bebidas/soda-1l',price:8,h:78},{id:'2l',n:'Garrafa 2 L',img:'bebidas/soda-2l',price:12,h:100}]},
-  {id:'suco',c:'bebidas',n:'Suco Natural 500 ml',d:'Feito na hora, sem conservantes. Laranja, limão, morango ou uva.',volLabel:'Sabor',vol:[{id:'laranja',n:'Laranja',img:'bebidas/suco-laranja',price:9,h:100},{id:'limao',n:'Limão',img:'bebidas/suco-limao',price:9,h:100},{id:'morango',n:'Morango',img:'bebidas/suco-morango',price:9,h:100},{id:'uva',n:'Uva',img:'bebidas/suco-uva',price:9,h:100}]},
+  {id:'suco',c:'bebidas',n:'Suco Natural 500 ml',d:'Feito na hora, sem conservantes. Laranja, limão, morango ou uva.',volLabel:'Sabor',vol:[{id:'laranja',n:'Laranja',img:'bebidas/suco-laranja',price:9,h:78},{id:'limao',n:'Limão',img:'bebidas/suco-limao',price:9,h:78},{id:'morango',n:'Morango',img:'bebidas/suco-morango',price:9,h:78},{id:'uva',n:'Uva',img:'bebidas/suco-uva',price:9,h:78}]},
   {id:'agua',c:'bebidas',n:'Água Mineral Crystal',d:'Garrafa de 500 ml, sem gás ou com gás.',volLabel:'Tipo',vol:[{id:'sem',n:'Sem gás 500 ml',img:'bebidas/agua-sem-gas',price:3.5,h:86},{id:'com',n:'Com gás 500 ml',img:'bebidas/agua-com-gas',price:4,h:86}]},
   {id:'combo-casal',c:'combos',n:'Combo Casal',d:'Pizza Média de até 2 sabores + Refrigerante 2 L. Sabores especiais + R$ 6.',img:'margherita',img2:'calabresa',combo:{size:'m',price:54.9,espAdd:6,drink:['Coca-Cola','Coca-Cola Zero','Fanta Laranja','Fanta Uva','Guaraná Antarctica','Guaraná Antarctica Zero','Pepsi','Pepsi Black','Pepsi Twist Black','Sukita Uva','Sukita Laranja','Soda Limonada'],inc:'Refrigerante 2 L'},b:'Economize'},
   {id:'combo-familia',c:'combos',n:'Combo Família',d:'Pizza Família (GG) de até 2 sabores + Refrigerante 2 L. Sabores especiais + R$ 8.',img:'quatro-queijos',img2:'pepperoni',combo:{size:'gg',price:72.9,espAdd:8,drink:['Coca-Cola','Coca-Cola Zero','Fanta Laranja','Fanta Uva','Guaraná Antarctica','Guaraná Antarctica Zero','Pepsi','Pepsi Black','Pepsi Twist Black','Sukita Uva','Sukita Laranja','Soda Limonada'],inc:'Refrigerante 2 L'}},
@@ -601,7 +602,7 @@ const IMG=(id,alt='')=>`<img src="img/${id}.webp" alt="${esc(alt)}" loading="laz
 const visual=p=>{
   if(p.img)return IMG(p.img,`Pizza ${p.n} vista de cima`);
   if(p.art)return `<div class="art" style="--t1:${p.art[0]};--t2:${p.art[1]}" role="img" aria-label="Ilustração da pizza ${esc(p.n)}"></div>`;
-  if(p.vol)return `<span class="lineup" role="img" aria-label="${esc(p.n)}: ${esc(p.vol.map(v=>v.n).join(', '))}">${p.vol.map(v=>`<img src="img/${v.img}.webp" alt="" loading="lazy" width="560" height="560" style="height:${v.h}%">`).join('')}</span>`;
+  if(p.vol)return `<span class="lineup" role="img" aria-label="${esc(p.n)}: ${esc(p.vol.map(v=>v.n).join(', '))}">${p.vol.map(v=>`<img src="img/${v.img}.webp" alt="" loading="lazy" style="height:${v.h}%">`).join('')}</span>`;
   if(p.bph)return `<img src="img/borda/${p.bph}.webp" alt="${esc(p.n)} aberta, com recheio aparente" loading="lazy" decoding="async" width="480" height="340">`;
   if(p.ring)return `<div class="art ring" style="--t1:${p.ring}" role="img" aria-label="Ilustração da ${esc(p.n)}"></div>`;
   if(p.can)return `<div class="can ${p.big?'big':''}" style="--t1:${p.can[0]}" role="img" aria-label="Ilustração: ${esc(p.n)}">${p.can[1]}</div>`;
@@ -747,7 +748,7 @@ function renderBuilder(anim){
   if(p.vol){
     const cur=p.vol.find(v=>v.id===st.opt)||p.vol[0];
     h+=`<div class="stage"><div class="names one"><div class="nm">${p.logo?`<img class="brandL" src="img/bebidas/${p.logo}.webp" alt="" width="160" height="160">`:''}${esc(p.n)}<small>${esc(cur.n)}</small></div></div>
-      <div class="lineup big ${anim&&anim.vol?'pop':''}">${p.vol.map(v=>`<button type="button" data-vol="${v.id}" aria-pressed="${v.id===cur.id}" aria-label="${esc(v.n)}" style="height:${v.h}%"><img src="img/${v.img}.webp" alt="${esc(p.n)} ${esc(v.n)}"></button>`).join('')}</div></div>`;
+      <div class="lineup big ${anim&&anim.vol?'pop':''}">${p.vol.map(v=>`<button type="button" data-vol="${v.id}" aria-pressed="${v.id===cur.id}" aria-label="${esc(v.n)}" style="--h:${v.h}"><img src="img/${v.img}.webp" alt="${esc(p.n)} ${esc(v.n)}" decoding="async"></button>`).join('')}</div></div>`;
     h+=`<div class="grp" style="margin-top:14px"><div class="grp-h"><h3>${p.volLabel||'Tamanho'}</h3><span class="req need">obrigatório</span></div><div class="seg" id="bVol">${p.vol.map(v=>`<button type="button" data-vol="${v.id}" aria-pressed="${v.id===cur.id}" ${OFF.has(p.id+':'+v.id)?'disabled':''} style="flex-direction:column;gap:0;min-height:56px"><span>${v.n.replace('Garrafa ','')}</span><small style="color:var(--mut);font-weight:500">${OFF.has(p.id+':'+v.id)?'indisponível':brl(v.price)}</small></button>`).join('')}</div></div>`;
   }else if(kind(p)==='drink'){
     h+=`<div class="stage"><div class="pzw" style="touch-action:auto"><div class="pz whole"><div class="hf" style="display:grid;place-items:center">${visual(p)}</div></div></div></div>`;
