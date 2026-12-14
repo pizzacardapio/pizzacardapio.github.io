@@ -1,0 +1,5 @@
+{
+  "atualizado": "2026-12-14T16:45:00-03:00",
+  "observacao": "Liste aqui os ids dos itens indisponíveis. Para um tamanho de bebida, use id:tamanho (ex.: coca:2l).",
+  "indisponiveis": ["peito-de-peru", "sukita-uva:2l"]
+}
