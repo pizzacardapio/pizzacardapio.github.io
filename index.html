@@ -15,7 +15,10 @@
 <meta property="og:image" content="https://pizzacardapio.github.io/img/calabresa.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/m/calabresa.webp" fetchpriority="high">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Figtree:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Figtree:wght@400;500;600;700;800&display=swap"></noscript>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23bf2626'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' fill='white' text-anchor='middle'%3EFM%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","name":"Forno Mestre Pizzaria","servesCuisine":["Pizza","Italiana","Vegana"],"priceRange":"R$ 20 – R$ 100","telephone":"+55-75-8833-4174","url":"https://pizzacardapio.github.io/","acceptsReservations":false,"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"18:00","closes":"23:30"}],"hasMenu":{"@type":"Menu","name":"Cardápio","hasMenuSection":[{"@type":"MenuSection","name":"Pizzas Salgadas"},{"@type":"MenuSection","name":"Pizzas Veganas"},{"@type":"MenuSection","name":"Pizzas Doces"},{"@type":"MenuSection","name":"Bordas"},{"@type":"MenuSection","name":"Bebidas"},{"@type":"MenuSection","name":"Combos"},{"@type":"MenuSection","name":"Promoções"}]}}
 </script>
@@ -47,6 +50,7 @@ button{cursor:pointer}
 .wrap{max-width:760px;margin:0 auto;padding:0 16px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
 </style>
 </head>
 <body>
@@ -98,7 +102,7 @@ button{cursor:pointer}
 .fc.l .go{background:var(--wine);color:oklch(1 0 0)}
 .fc.k{background:var(--or-deep);color:var(--on-or)}
 .fc .tag{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px;background:var(--mustard);color:var(--wine)}
-.fc h2{font-size:34px;font-weight:800;max-width:58%}
+.fc h2{font-size:clamp(26px,8.4vw,34px);font-weight:800;max-width:58%}
 .fc p{margin:0;font-size:14px;opacity:.9;max-width:55%}
 .fc .pr{display:block;padding:0;margin:auto 0 0;font:800 30px/1 var(--hd)}
 .fc .pr s{display:block;font:500 14px Figtree,system-ui,sans-serif;color:inherit;opacity:.85;margin-bottom:4px;text-decoration-thickness:1px}
@@ -118,7 +122,7 @@ button{cursor:pointer}
 .tabs .wrap::-webkit-scrollbar{display:none}
 .tab{flex:none;height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--sf);font-weight:600;font-size:14.5px;transition:background .2s,color .2s}
 .tab[aria-current=true]{background:var(--or);color:var(--on-or);border-color:transparent}
-main{padding-bottom:130px}
+main{padding-bottom:130px;min-height:100vh}
 .sec{padding-top:24px;scroll-margin-top:64px}
 .sec h2{font-size:30px;font-weight:800}
 .sec .hint{color:var(--mut);font-size:14px;margin:2px 0 14px}
@@ -178,7 +182,8 @@ main{padding-bottom:130px}
 .ov.on .sheet{transform:none}
 @media(min-width:700px){.ov{align-items:center}.sheet{border-radius:28px;max-height:92dvh}}
 .sh-h{display:flex;align-items:center;gap:10px;padding:12px 14px}
-.sh-h h2{font-size:24px;font-weight:800;flex:1;text-align:center}
+.sh-h h2{font-size:24px;font-weight:800;flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:350px){.sh-h h2{font-size:21px}.sizes button{width:42px;height:42px;margin-left:-21px;font-size:14px}}
 .x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--sf);display:grid;place-items:center;flex:none}
 .sh-b{overflow-y:auto;padding:0 16px 16px;overscroll-behavior:contain}
 .sh-f{padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center}
@@ -414,9 +419,10 @@ label.f{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
 @keyframes load{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
 .warn{padding:12px 14px;border-radius:16px;background:var(--or-soft);color:var(--or-deep);font-size:14.5px;margin-bottom:10px}
 .okline{padding:10px 12px;border-radius:14px;background:color-mix(in oklch,var(--basil) 12%,var(--sf));color:var(--basil);font-weight:600;font-size:14px;margin-bottom:6px;display:flex;gap:8px;align-items:center}
-.card.off,.row.off{opacity:.5;filter:grayscale(.6)}
+.card.off .ph>img,.card.off .ph>.lineup,.row.off .ph{opacity:.45;filter:grayscale(.8)}
+.card.off h3,.card.off .pr b{color:var(--mut)}
 .card.off .add,.row.off .add{background:var(--mut)}
-.badge.soldout{background:var(--ink);color:var(--bg)}
+.badge.soldout{background:var(--ink);color:var(--bg);z-index:1}
 .fg:disabled{opacity:.35;filter:grayscale(1)}
 .fg:disabled small::after{content:" · indisponível"}
 </style>
@@ -448,7 +454,7 @@ label.f{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
 </style>
 <section class="done" id="done" aria-labelledby="dTitle" aria-live="polite">
   <div class="wrap">
-    <div class="hero-ok"><img src="img/calabresa.webp" alt=""><div class="seal"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#73061a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></div>
+    <div class="hero-ok"><img src="img/t/calabresa.webp" alt="" loading="lazy"><div class="seal"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#73061a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></div>
     <h2 id="dTitle" tabindex="-1">Pedido enviado!</h2>
     <p class="lead">Confira se a mensagem saiu no WhatsApp. A pizzaria confirma por lá.</p></div>
     <div class="kv"><div><small>Número do pedido</small><b id="dNum">#0000</b></div><div><small id="dEtaL">Previsão de entrega</small><b id="dEta">--:--</b></div></div>
@@ -464,13 +470,18 @@ label.f{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 footer{padding:20px 0 120px;color:var(--mut);font-size:13.5px;border-top:1px solid var(--line)}
 footer a{color:inherit}
-footer .wrap{display:flex;flex-wrap:wrap;gap:6px 16px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:0 16px;align-items:center}
+footer a,footer span{display:inline-flex;align-items:center;min-height:44px}
 </style>
 <div class="toast" id="toast" role="status"></div>
 <footer><div class="wrap"><span>© <span id="yr"></span> Forno Mestre Pizzaria</span><a href="#termos">Termos de uso</a><a href="#privacidade">Privacidade</a><span>Cardápio por Tallis do Carmo</span></div></footer>
 
 <div class="ov" id="ovL" role="dialog" aria-modal="true" aria-labelledby="lTitle"><div class="sheet"><div class="sh-h"><span style="width:44px"></span><h2 id="lTitle">Termos</h2><button class="x" type="button" data-close aria-label="Fechar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="sh-b" id="lBody"></div></div></div>
 
+<style>
+/* desktop (fica por último para valer sobre as regras de celular) */
+@media(min-width:1024px){.wrap,.feat{max-width:1180px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px!important}.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;padding:18px 16px 4px}.fc{min-height:250px}.fc img{width:62%;right:-14%}.tabs .wrap{-webkit-mask-image:none;mask-image:none;justify-content:center}.list{grid-template-columns:repeat(2,minmax(0,1fr))}.sheet{max-width:720px}.top .brand{gap:16px}}
+</style>
 <script>
 {
 /* ======= CONFIGURAÇÃO DA LOJA (edite aqui) ======= */
@@ -618,11 +629,12 @@ const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let tT;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),2200)};
 const track=(ev,data)=>{try{(window.dataLayer=window.dataLayer||[]).push({event:ev,...data})}catch(e){}};
-const IMG=(id,alt='')=>`<img src="img/${id}.webp" alt="${esc(alt)}" loading="lazy" decoding="async" width="640" height="640">`;
+const T=id=>id.replace(/([^/]+)$/,'t/$1'); // miniatura (cartões e listas)
+const IMG=(id,alt='',o={})=>`<img src="img/${o.full?id:T(id)}.webp" alt="${esc(alt)}" ${o.eager?'fetchpriority="high"':'loading="lazy"'} decoding="async" width="${o.full?640:340}" height="${o.full?640:340}">`;
 const visual=p=>{
   if(p.img)return IMG(p.img,`Pizza ${p.n} vista de cima`);
   if(p.art)return `<div class="art" style="--t1:${p.art[0]};--t2:${p.art[1]}" role="img" aria-label="Ilustração da pizza ${esc(p.n)}"></div>`;
-  if(p.vol)return `<span class="lineup" role="img" aria-label="${esc(p.n)}: ${esc(p.vol.map(v=>v.n).join(', '))}">${p.vol.map(v=>`<img src="img/${v.img}.webp" alt="" loading="lazy" style="height:${v.h}%">`).join('')}</span>`;
+  if(p.vol)return `<span class="lineup" role="img" aria-label="${esc(p.n)}: ${esc(p.vol.map(v=>v.n).join(', '))}">${p.vol.map(v=>`<img src="img/${T(v.img)}.webp" alt="" loading="lazy" decoding="async" style="height:${v.h}%">`).join('')}</span>`;
   if(p.bph)return `<img src="img/borda/${p.bph}.webp" alt="${esc(p.n)} aberta, com recheio aparente" loading="lazy" decoding="async" width="480" height="340">`;
   if(p.ring)return `<div class="art ring" style="--t1:${p.ring}" role="img" aria-label="Ilustração da ${esc(p.n)}"></div>`;
   if(p.can)return `<div class="can ${p.big?'big':''}" style="--t1:${p.can[0]}" role="img" aria-label="Ilustração: ${esc(p.n)}">${p.can[1]}</div>`;
@@ -649,9 +661,9 @@ $('#yr').textContent=new Date().getFullYear();
 /* ======= destaques ======= */
 const pr=byId['promo-calabresa'].promo,off=Math.round((1-pr.price/pr.was)*100);
 $('#feat').innerHTML=`
-<button type="button" class="fc o" data-p="promo-calabresa"><span class="tag">−${off}% esta semana</span><h2>Calabresa Grande</h2><p>8 fatias, forno a lenha.</p><span class="pr"><s>de ${brl(pr.was)} por</s>${brl(pr.price)}</span><span class="go">Pedir agora</span>${IMG('calabresa','Pizza de calabresa')}</button>
+<button type="button" class="fc o" data-p="promo-calabresa"><span class="tag">−${off}% esta semana</span><h2>Calabresa Grande</h2><p>8 fatias, forno a lenha.</p><span class="pr"><s>de ${brl(pr.was)} por</s>${brl(pr.price)}</span><span class="go">Pedir agora</span><img src="img/m/calabresa.webp" alt="Pizza de calabresa" fetchpriority="high" decoding="async" width="480" height="480"></button>
 <button type="button" class="fc k" data-build="half"><span class="tag">Meio a meio</span><h2>Monte do seu jeito</h2><p>2 sabores, 6 tamanhos. Deslize cada metade.</p><span class="go">Começar</span><span class="halfs">${IMG('quatro-queijos')}${IMG('pepperoni')}</span></button>
-<button type="button" class="fc l" data-p="combo-familia"><span class="tag">Combo</span><h2>Família + 2 L</h2><p>Pizza GG de até 2 sabores com refrigerante.</p><span class="pr">${brl(byId['combo-familia'].combo.price)}</span><span class="go">Ver combo</span>${IMG('quatro-queijos','Pizza quatro queijos')}</button>`;
+<button type="button" class="fc l" data-p="combo-familia"><span class="tag">Combo</span><h2>Família + 2&nbsp;L</h2><p>Pizza GG de até 2 sabores com refrigerante.</p><span class="pr">${brl(byId['combo-familia'].combo.price)}</span><span class="go">Ver combo</span><img src="img/m/quatro-queijos.webp" alt="Pizza quatro queijos" loading="lazy" decoding="async" width="480" height="480"></button>`;
 $('#feat').addEventListener('click',e=>{const c=e.target.closest('button');if(!c)return;if(c.dataset.build)openBuilder('calabresa',null,{half:true});else openBuilder(c.dataset.p)});
 
 /* ======= disponibilidade (arquivo atualizado pela loja) ======= */
@@ -677,8 +689,8 @@ function cardHTML(p){
   const priceHTML=`<div><small>${p.price||p.promo||p.combo?'':'a partir de'}</small>${was?`<s>${brl(was)}</s> `:''}<b>${brl(pv)}</b></div>`;
   const plus=`<span class="add" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>`;
   const off=OFF.has(p.id);
-  if(GRID.includes(p.c))return `<button type="button" class="card ${off?'off':''}" data-p="${p.id}" aria-label="Adicionar ${esc(p.n)}"><div class="ph">${visual(p)}${badge}${p.logo?`<img class="brand" src="img/bebidas/${p.logo}.webp" alt="" width="160" height="160">`:''}</div><h3>${p.n}</h3><p>${p.d}</p><div class="pr">${priceHTML}${plus}</div></button>`;
-  return `<button type="button" class="row" data-p="${p.id}" aria-label="Adicionar ${esc(p.n)}"><div class="ph">${visual(p)}</div><div class="tx"><h3>${p.n}</h3>${p.d?`<p>${p.d}</p>`:''}<div class="pr">${priceHTML}${plus}</div></div></button>`;
+  if(GRID.includes(p.c))return `<button type="button" class="card ${off?'off':''}" data-p="${p.id}"><div class="ph">${visual(p)}${badge}${p.logo?`<img class="brand" src="img/bebidas/${p.logo}.webp" alt="" width="96" height="96" loading="lazy">`:''}</div><h3>${p.n}</h3><p>${p.d}</p><div class="pr">${priceHTML}${plus}</div></button>`;
+  return `<button type="button" class="row" data-p="${p.id}"><div class="ph">${visual(p)}</div><div class="tx"><h3>${p.n}</h3>${p.d?`<p>${p.d}</p>`:''}<div class="pr">${priceHTML}${plus}</div></div></button>`;
 }
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 function renderMenu(q=''){
@@ -701,8 +713,11 @@ $('#menu').addEventListener('click',e=>{const c=e.target.closest('[data-p]');if(
 
 /* ======= camadas ======= */
 let lastFocus;
-function openOv(id){lastFocus=document.activeElement;const o=$(id);o.classList.add('on');document.body.style.overflow='hidden';setTimeout(()=>o.querySelector('.x')?.focus({preventScroll:true}),60)}
-function closeOv(id){$(id).classList.remove('on');if(!document.querySelector('.ov.on'))document.body.style.overflow='';lastFocus?.focus?.({preventScroll:true})}
+let lockY=0,locked=false;
+function lockScroll(){if(locked)return;locked=true;lockY=window.scrollY;Object.assign(document.body.style,{position:'fixed',top:-lockY+'px',left:'0',right:'0',overflow:'hidden'})}
+function unlockScroll(toTop){if(!locked)return;locked=false;Object.assign(document.body.style,{position:'',top:'',left:'',right:'',overflow:''});window.scrollTo(0,toTop?0:lockY)}
+function openOv(id){lastFocus=document.activeElement;const o=$(id);o.classList.add('on');lockScroll();setTimeout(()=>o.querySelector('.x')?.focus({preventScroll:true}),60)}
+function closeOv(id){$(id).classList.remove('on');if(!document.querySelector('.ov.on')&&!$('#done').classList.contains('on'))unlockScroll();lastFocus?.focus?.({preventScroll:true})}
 document.querySelectorAll('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-close]'))closeOv('#'+o.id)}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const o=[...document.querySelectorAll('.ov.on')].pop();if(o)closeOv('#'+o.id)}});
 
@@ -743,7 +758,7 @@ function unitPrice(st){
   const ad=Object.keys(st.adds).filter(k=>st.adds[k]).reduce((s,k)=>s+(list.find(a=>a.id===k)?.p[i]||0),0);
   return Math.round((base+bd+ad)*100)/100;
 }
-const flavorVis=f=>f?(f.img?IMG(f.img,`Pizza ${f.n}`):`<div class="art" style="--t1:${f.art[0]};--t2:${f.art[1]}"></div>`):'';
+const flavorVis=(f,small)=>f?(f.img?IMG(f.img,`Pizza ${f.n}`,{full:!small}):`<div class="art" style="--t1:${f.art[0]};--t2:${f.art[1]}"></div>`):'';
 function stageHTML(anim){
   const st=B,p=byId[st.pid],two=st.n===2,f=[byId[st.fl[0]],byId[st.fl[1]]];
   const lockFlavor=!!p.promo;
@@ -785,8 +800,8 @@ function renderBuilder(anim){
       if(st.n===2)h+=`<div class="seg" id="bSlot" style="margin-bottom:12px"><button type="button" data-slot="0" aria-pressed="${st.slot===0}"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Metade esquerda</button><button type="button" data-slot="1" aria-pressed="${st.slot===1}"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Metade direita</button></div>`;
       h+=`<div class="fgrid">${poolOf(st).map(x=>{
         const inL=st.fl[0]===x.id,inR=st.n===2&&st.fl[1]===x.id,sel=inL||inR;
-        let ic=flavorVis(x);
-        if(st.n===2&&sel&&x.img)ic=`<img class="ghost" src="img/${x.img}.webp" alt=""><img class="${inL?'hl':'hr'}" src="img/${x.img}.webp" alt="">`;
+        let ic=flavorVis(x,true);
+        if(st.n===2&&sel&&x.img)ic=`<img class="ghost" src="img/${T(x.img)}.webp" alt=""><img class="${inL?'hl':'hr'}" src="img/${T(x.img)}.webp" alt="">`;
         const price=p.combo?(x.t==='esp'?`+ ${brl(p.combo.espAdd)}`:'incluso'):brl(TIER[x.t][i]);
         return `<button type="button" class="fg" data-f="${x.id}" aria-pressed="${sel}" ${OFF.has(x.id)&&!sel?'disabled':''}><span class="ic">${ic}</span><b>${esc(x.n)}</b>${x.t==='esp'?'<span class="esp">especial</span>':''}<small>${price}</small></button>`}).join('')}</div>`;
       if(st.n===2)h+=`<p class="note">No meio a meio, vale o preço do sabor mais caro.${catOf(st)==='veganas'?' Sabores veganos combinam só entre si.':''}</p>`;
@@ -901,7 +916,7 @@ function lines(c){
   return{title,out,img:byId[c.fl[0]]||p,half:c.n===2?[byId[c.fl[0]],byId[c.fl[1]]]:null};
 }
 function thumb(L){
-  if(L.half&&L.half[0].img&&L.half[1].img)return `<div class="ph" style="position:relative"><img src="img/${L.half[0].img}.webp" alt="" style="position:absolute;inset:0;clip-path:inset(0 50% 0 0)"><img src="img/${L.half[1].img}.webp" alt="" style="position:absolute;inset:0;clip-path:inset(0 0 0 50%)"></div>`;
+  if(L.half&&L.half[0].img&&L.half[1].img)return `<div class="ph" style="position:relative"><img src="img/${T(L.half[0].img)}.webp" alt="" style="position:absolute;inset:0;clip-path:inset(0 50% 0 0)"><img src="img/${T(L.half[1].img)}.webp" alt="" style="position:absolute;inset:0;clip-path:inset(0 0 0 50%)"></div>`;
   return `<div class="ph">${visual(L.img)}</div>`;
 }
 function fee(){
@@ -1124,10 +1139,10 @@ function showDone(o,summary){
   $('#dSum').innerHTML=cart.map(c=>{const x=lines(c);return `<div><span>${c.qty}x ${esc(x.title)}${x.out.length?`<br><small style="color:var(--mut)">${esc(x.out.join(' · '))}</small>`:''}</span><span>${brl(c.unit*c.qty)}</span></div>`}).join('')+summary.replace(/<div><span>Subtotal<\/span>.*?<\/div>/,'');
   $('#dWa').href=`https://wa.me/${STORE.whatsapp}?text=${encodeURIComponent(`Olá! Quero acompanhar meu pedido #${o.no}.`)}`;
   $('#dResend').href=`https://wa.me/${STORE.whatsapp}?text=${encodeURIComponent(o.msg)}`;
-  const d=$('#done');d.classList.remove('on');void d.offsetWidth;d.classList.add('on');document.body.style.overflow='hidden';$('#dTitle').focus({preventScroll:true});
+  const d=$('#done');d.classList.remove('on');void d.offsetWidth;d.classList.add('on');lockScroll();$('#dTitle').focus({preventScroll:true});
   cart=[];coupon='';saveCart();CUR=null;
 }
-$('#dNew').onclick=()=>{$('#done').classList.remove('on');document.body.style.overflow='';window.scrollTo({top:0})};
+$('#dNew').onclick=()=>{$('#done').classList.remove('on');unlockScroll(true)};
 
 /* ======= termos / privacidade ======= */
 const LEGAL={termos:['Termos de uso','<p>Este cardápio serve para montar e enviar pedidos à pizzaria pelo WhatsApp. O pedido só é confirmado quando a loja responder. Preços, sabores e horários podem mudar sem aviso; vale o valor confirmado pela loja. Cupons têm regras e validade próprias.</p>'],privacidade:['Política de privacidade','<p>Não pedimos cadastro nem senha. Seu nome, WhatsApp e endereço ficam salvos apenas neste aparelho, para agilizar o próximo pedido, e são enviados à pizzaria somente na mensagem do WhatsApp que você mesmo envia. Para apagar, limpe os dados do navegador.</p>']};
