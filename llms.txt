@@ -1,0 +1,9 @@
+# Forno Mestre Pizzaria (modelo)
+> Cardápio digital de pizzaria com pedido pelo WhatsApp, sem cadastro.
+
+- Cardápio: / (pizzas salgadas, pizzas veganas, pizzas doces, bordas, bebidas, combos, promoções)
+- Tamanhos: Broto (4 fatias), P (4–6), M (6–8), G (8), GG (10–12), Gigante (12–16)
+- Meio a meio: até 2 sabores (exceto Broto); vale o preço do sabor mais caro
+- Pagamento: Pix, cartão na entrega (crédito/débito) ou dinheiro com troco
+- Entrega ou retirada · Horário: terça a domingo, 18h às 23h30
+- Pedidos: WhatsApp +55 75 8833-4174
