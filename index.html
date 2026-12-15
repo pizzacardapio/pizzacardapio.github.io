@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Forno Mestre Pizzaria · Cardápio digital</title>
 <meta name="claude:search" content="Cardápio digital interativo de pizzaria no estilo app de delivery, feito para celular. O cliente monta a pizza deslizando cada metade para trocar o sabor, escolhe o tamanho num seletor em volta da pizza, borda, massa e adicionais com ícones, e envia o pedido pelo WhatsApp sem login. Visual laranja e preto com fotos grandes, cartão de oferta e barra de compra escura.">
-<meta name="description" content="Peça pizza em poucos toques: 11 sabores salgados, pizzas veganas, pizzas doces, bordas recheadas, combos e bebidas. Meio a meio, entrega ou retirada, pagamento em Pix, cartão ou dinheiro. Pedido direto no WhatsApp.">
+<meta name="description" content="Peça pizza em poucos toques: 15 sabores salgados, pizzas veganas, pizzas doces, bordas recheadas, combos e bebidas. Meio a meio, entrega ou retirada, pagamento em Pix, cartão ou dinheiro. Pedido direto no WhatsApp.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://pizzacardapio.github.io/">
 <meta name="theme-color" content="#bf2626">
@@ -637,9 +637,11 @@ const ADDS_VEG=[
 const CATS=[['salgadas','Pizzas Salgadas'],['veganas','Pizzas Veganas'],['doces','Pizzas Doces'],['bordas','Bordas'],['bebidas','Bebidas'],['combos','Combos'],['promos','Promoções']];
 const P=[
   {id:'calabresa',c:'salgadas',n:'Calabresa',d:'Calabresa fatiada, cebola em anéis, mussarela, molho de tomate artesanal e orégano.',img:'calabresa',t:'trad',b:'Mais pedida'},
+  {id:'frango-catupiry',c:'salgadas',n:'Frango com Catupiry',d:'Frango desfiado temperado, catupiry original, mussarela e orégano.',img:'frango-catupiry',t:'trad',b:'Favorita'},
   {id:'calabresa-especial',c:'salgadas',n:'Calabresa Especial',d:'Calabresa fatiada, cebola, azeitonas pretas, alho frito, mussarela e orégano.',img:'calabresa-especial',t:'esp'},
   {id:'pepperoni',c:'salgadas',n:'Pepperoni',d:'Pepperoni levemente picante sobre bastante mussarela gratinada.',img:'pepperoni',t:'esp',b:'Picante',hot:1},
   {id:'paulista',c:'salgadas',n:'Paulista',d:'Calabresa em fatias finas, mussarela, molho da casa e orégano.',img:'paulista',t:'trad'},
+  {id:'portuguesa',c:'salgadas',n:'Portuguesa',d:'Presunto, ovo, cebola, ervilha, azeitonas pretas, mussarela e orégano.',img:'portuguesa',t:'trad'},
   {id:'margherita',c:'salgadas',n:'Margherita',d:'Molho de tomate italiano, mussarela, parmesão e manjericão fresco.',img:'margherita',t:'trad'},
   {id:'quatro-queijos',c:'salgadas',n:'Quatro Queijos',d:'Mussarela, gorgonzola, parmesão e catupiry, finalizada com orégano.',img:'quatro-queijos',t:'esp'},
   {id:'napolitana',c:'salgadas',n:'Napolitana',d:'Mussarela de búfala em rodelas, tomate, azeitonas pretas e orégano.',img:'napolitana',t:'trad'},
@@ -647,6 +649,8 @@ const P=[
   {id:'rustica',c:'salgadas',n:'Rústica',d:'Linguiça defumada, tomate, alcaparras, rúcula fresca e mussarela.',img:'rustica',t:'esp',b:'Nova'},
   {id:'presunto-champignon',c:'salgadas',n:'Presunto e Champignon',d:'Presunto, champignon, mussarela e pimenta dedo-de-moça.',img:'presunto-champignon',t:'trad',b:'Picante',hot:1},
   {id:'peito-de-peru',c:'salgadas',n:'Peito de Peru',d:'Peito de peru, champignon, pimentão vermelho e mussarela.',img:'peito-de-peru',t:'esp'},
+  {id:'carne-de-sol',c:'salgadas',n:'Carne de Sol com Catupiry',d:'Carne de sol desfiada, catupiry, mussarela, azeitonas verdes e orégano.',img:'carne-de-sol',t:'esp',b:'Sabor da casa'},
+  {id:'moda-da-casa',c:'salgadas',n:'Moda da Casa',d:'Lombo canadense, bacon, atum, milho, cebola, azeitonas pretas e mussarela.',img:'moda-da-casa',t:'esp'},
   {id:'vegana-palmito',c:'veganas',n:'Palmito com Castanhas',d:'Molho branco vegetal, queijo vegetal, palmito, pesto de manjericão e farofa de castanha.',img:'vegana-palmito',t:'veg',b:'Vegana'},
   {id:'vegana-jaca',c:'veganas',n:'Jaca com Milho',d:'"Frango" de jaca desfiada, milho, requeijão vegetal e orégano.',img:'vegana-jaca',t:'veg',b:'Vegana'},
   {id:'choc-morango',c:'doces',n:'Chocolate com Morango',d:'Creme de chocolate, morangos frescos, gotas de chocolate branco e açúcar de confeiteiro.',img:'chocolate-morango',t:'doce',b:'Mais pedida'},
