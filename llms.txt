@@ -1,4 +1,4 @@
-# Forno Mestre Pizzaria (modelo)
+# Pizza Delivery (modelo)
 > Cardápio digital de pizzaria com pedido pelo WhatsApp, sem cadastro.
 
 - Cardápio: / (pizzas salgadas, pizzas veganas, pizzas doces, bordas, bebidas, combos, promoções)
