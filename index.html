@@ -592,48 +592,47 @@ const SIZES=[
   {id:'p',n:'Pequena',a:'P',s:'4 a 6 fatias',max:2},
   {id:'m',n:'Média',a:'M',s:'6 a 8 fatias',max:2},
   {id:'g',n:'Grande',a:'G',s:'8 fatias',max:2},
-  {id:'gg',n:'Família',a:'GG',s:'10 a 12 fatias',max:2},
-  {id:'big',n:'Gigante',a:'Big',s:'12 a 16 fatias',max:2}
+  {id:'gg',n:'Família',a:'GG',s:'10 a 12 fatias',max:2}
 ];
 const TIER={ // preço por tamanho na ordem de SIZES
-  trad:[24.9,34.9,44.9,54.9,64.9,79.9],
-  esp:[29.9,39.9,52.9,62.9,74.9,89.9],
-  doce:[22.9,32.9,39.9,49.9,59.9,72.9],
-  veg:[31.9,41.9,54.9,64.9,76.9,92.9]
+  trad:[24.9,34.9,44.9,54.9,64.9],
+  esp:[29.9,39.9,52.9,62.9,74.9],
+  doce:[22.9,32.9,39.9,49.9,59.9],
+  veg:[31.9,41.9,54.9,64.9,76.9]
 };
 const BORDAS=[ // for = categorias de pizza em que a borda aparece
-  {id:'',n:'Sem borda recheada',p:[0,0,0,0,0,0],for:['salgadas','doces','veganas']},
-  {id:'catupiry',n:'Catupiry',p:[6,8,10,12,14,16],ph:'catupiry',for:['salgadas','doces']},
-  {id:'cheddar',n:'Cheddar',p:[6,8,10,12,14,16],ph:'cheddar',for:['salgadas']},
-  {id:'cream',n:'Cream cheese',p:[7,9,11,13,15,17],ph:'cream-cheese',for:['salgadas']},
-  {id:'veg',n:'Requeijão vegetal',p:[6,8,10,12,14,16],c:'oklch(0.94 0.03 100)',for:['veganas']},
-  {id:'choco',n:'Chocolate',p:[6,8,10,12,14,16],ph:'chocolate',for:['doces']},
-  {id:'ddl',n:'Doce de leite',p:[6,8,10,12,14,16],ph:'doce-de-leite',for:['doces']},
-  {id:'goiabada',n:'Goiabada',p:[6,8,10,12,14,16],ph:'goiabada',for:['doces']}
+  {id:'',n:'Sem borda recheada',p:[0,0,0,0,0],for:['salgadas','doces','veganas']},
+  {id:'catupiry',n:'Catupiry',p:[6,8,10,12,14],ph:'catupiry',for:['salgadas','doces']},
+  {id:'cheddar',n:'Cheddar',p:[6,8,10,12,14],ph:'cheddar',for:['salgadas']},
+  {id:'cream',n:'Cream cheese',p:[7,9,11,13,15],ph:'cream-cheese',for:['salgadas']},
+  {id:'veg',n:'Requeijão vegetal',p:[6,8,10,12,14],c:'oklch(0.94 0.03 100)',for:['veganas']},
+  {id:'choco',n:'Chocolate',p:[6,8,10,12,14],ph:'chocolate',for:['doces']},
+  {id:'ddl',n:'Doce de leite',p:[6,8,10,12,14],ph:'doce-de-leite',for:['doces']},
+  {id:'goiabada',n:'Goiabada',p:[6,8,10,12,14],ph:'goiabada',for:['doces']}
 ];
 const ADDS=[
-  {id:'queijo',n:'Mussarela extra',p:[3,4,5,6,7,8],img:'mussarela'},
-  {id:'calab',n:'Calabresa',p:[3,4,5,6,7,8],img:'calabresa'},
-  {id:'bacon',n:'Bacon',p:[4,5,6,7,8,9],img:'bacon'},
-  {id:'cheddar',n:'Cheddar',p:[3,4,5,6,7,8],img:'cheddar'},
-  {id:'catup',n:'Catupiry extra',p:[3,4,5,6,7,8],img:'catupiry-pote'},
-  {id:'cream',n:'Cream cheese',p:[4,5,6,7,8,9],img:'cream-cheese'},
-  {id:'cebola',n:'Cebola caramelizada',p:[2,3,3,4,4,5],img:'cebola-caramelizada'},
-  {id:'cebolab',n:'Cebola',p:[1,2,2,3,3,4],img:'cebola'},
-  {id:'azeit',n:'Azeitonas pretas',p:[2,2,3,3,4,4],img:'azeitonas'}
+  {id:'queijo',n:'Mussarela extra',p:[3,4,5,6,7],img:'mussarela'},
+  {id:'calab',n:'Calabresa',p:[3,4,5,6,7],img:'calabresa'},
+  {id:'bacon',n:'Bacon',p:[4,5,6,7,8],img:'bacon'},
+  {id:'cheddar',n:'Cheddar',p:[3,4,5,6,7],img:'cheddar'},
+  {id:'catup',n:'Catupiry extra',p:[3,4,5,6,7],img:'catupiry-pote'},
+  {id:'cream',n:'Cream cheese',p:[4,5,6,7,8],img:'cream-cheese'},
+  {id:'cebola',n:'Cebola caramelizada',p:[2,3,3,4,4],img:'cebola-caramelizada'},
+  {id:'cebolab',n:'Cebola',p:[1,2,2,3,3],img:'cebola'},
+  {id:'azeit',n:'Azeitonas pretas',p:[2,2,3,3,4],img:'azeitonas'}
 ];
 const ADDS_DOCE=[
-  {id:'leiteninho',n:'Leite em pó extra',p:[2,3,3,4,4,5]},
-  {id:'morango',n:'Morangos extra',p:[3,4,5,6,7,8]},
-  {id:'granulado',n:'Granulado',p:[1,2,2,3,3,4]}
+  {id:'leiteninho',n:'Leite em pó extra',p:[2,3,3,4,4]},
+  {id:'morango',n:'Morangos extra',p:[3,4,5,6,7]},
+  {id:'granulado',n:'Granulado',p:[1,2,2,3,3]}
 ];
 const ADDS_VEG=[
-  {id:'queijoveg',n:'Queijo vegetal extra',p:[3,4,5,6,7,8]},
-  {id:'palmito',n:'Palmito extra',p:[4,5,6,7,8,9]},
-  {id:'tomate',n:'Tomate cereja',p:[2,3,3,4,4,5]},
-  {id:'cebola',n:'Cebola caramelizada',p:[2,3,3,4,4,5],img:'cebola-caramelizada'},
-  {id:'cebolab',n:'Cebola',p:[1,2,2,3,3,4],img:'cebola'},
-  {id:'azeit',n:'Azeitonas pretas',p:[2,2,3,3,4,4],img:'azeitonas'}
+  {id:'queijoveg',n:'Queijo vegetal extra',p:[3,4,5,6,7]},
+  {id:'palmito',n:'Palmito extra',p:[4,5,6,7,8]},
+  {id:'tomate',n:'Tomate cereja',p:[2,3,3,4,4]},
+  {id:'cebola',n:'Cebola caramelizada',p:[2,3,3,4,4],img:'cebola-caramelizada'},
+  {id:'cebolab',n:'Cebola',p:[1,2,2,3,3],img:'cebola'},
+  {id:'azeit',n:'Azeitonas pretas',p:[2,2,3,3,4],img:'azeitonas'}
 ];
 const CATS=[['salgadas','Pizzas Salgadas'],['veganas','Pizzas Veganas'],['doces','Pizzas Doces'],['bordas','Bordas'],['bebidas','Bebidas'],['combos','Combos'],['promos','Promoções']];
 const P=[
@@ -676,14 +675,14 @@ const P=[
   {id:'agua',c:'bebidas',n:'Água Mineral Crystal',d:'Garrafa de 500 ml, sem gás ou com gás.',volLabel:'Tipo',vol:[{id:'sem',n:'Sem gás 500 ml',img:'bebidas/agua-sem-gas',price:3.5,h:86},{id:'com',n:'Com gás 500 ml',img:'bebidas/agua-com-gas',price:4,h:86}]},
   {id:'combo-casal',c:'combos',n:'Combo Casal',d:'Pizza Média de até 2 sabores + Refrigerante 2 L. Sabores especiais + R$ 6.',img:'margherita',img2:'calabresa',combo:{size:'m',price:54.9,espAdd:6,drink:['Coca-Cola','Coca-Cola Zero','Fanta Laranja','Fanta Uva','Guaraná Antarctica','Guaraná Antarctica Zero','Pepsi','Pepsi Black','Pepsi Twist Black','Sukita Uva','Sukita Laranja','Soda Limonada'],inc:'Refrigerante 2 L'},b:'Economize'},
   {id:'combo-familia',c:'combos',n:'Combo Família',d:'Pizza Família (GG) de até 2 sabores + Refrigerante 2 L. Sabores especiais + R$ 8.',img:'quatro-queijos',img2:'pepperoni',combo:{size:'gg',price:72.9,espAdd:8,drink:['Coca-Cola','Coca-Cola Zero','Fanta Laranja','Fanta Uva','Guaraná Antarctica','Guaraná Antarctica Zero','Pepsi','Pepsi Black','Pepsi Twist Black','Sukita Uva','Sukita Laranja','Soda Limonada'],inc:'Refrigerante 2 L'}},
-  {id:'combo-galera',c:'combos',n:'Combo Galera',d:'Pizza Gigante de até 2 sabores + 2 Refrigerantes 2 L. Sabores especiais + R$ 10.',img:'rustica',img2:'calabresa-especial',combo:{size:'big',price:96.9,espAdd:10,drink:['Coca-Cola','Coca-Cola Zero','Fanta Laranja','Fanta Uva','Guaraná Antarctica','Guaraná Antarctica Zero','Pepsi','Pepsi Black','Pepsi Twist Black','Sukita Uva','Sukita Laranja','Soda Limonada'],inc:'2 Refrigerantes 2 L'}},
+  {id:'combo-galera',c:'combos',n:'Combo Galera',d:'Pizza Família de até 2 sabores + 2 Refrigerantes 2 L. Sabores especiais + R$ 10.',img:'rustica',img2:'calabresa-especial',combo:{size:'gg',price:84.9,espAdd:10,drink:['Coca-Cola','Coca-Cola Zero','Fanta Laranja','Fanta Uva','Guaraná Antarctica','Guaraná Antarctica Zero','Pepsi','Pepsi Black','Pepsi Twist Black','Sukita Uva','Sukita Laranja','Soda Limonada'],inc:'2 Refrigerantes 2 L'}},
   {id:'promo-calabresa',c:'promos',n:'Calabresa Grande',d:'Pizza Grande de Calabresa com preço de terça, todos os dias desta semana.',img:'calabresa',promo:{size:'g',price:42.9,flavor:'calabresa',was:54.9},b:'Oferta',hot:1},
   {id:'promo-marg',c:'promos',n:'Margherita Média',d:'A clássica italiana em tamanho Média.',img:'margherita',promo:{size:'m',price:36.9,flavor:'margherita',was:44.9},b:'Oferta',hot:1}
 ];
 
 const MASSAS=['Tradicional','Fina'];
-const SCALE={broto:.6,p:.7,m:.79,g:.87,gg:.94,big:1};
-const CUTS={broto:4,p:6,m:8,g:8,gg:12,big:16}; // fatias desenhadas por tamanho
+const SCALE={broto:.62,p:.72,m:.82,g:.91,gg:1};
+const CUTS={broto:4,p:6,m:8,g:8,gg:12}; // fatias desenhadas por tamanho
 let SHOWCUTS=true;try{SHOWCUTS=localStorage.getItem('fm_cuts')!=='false'}catch(e){}
 function cutsSVG(size,draw){
   const n=CUTS[size]||8;let l='';
@@ -748,7 +747,7 @@ $('#yr').textContent=new Date().getFullYear();
 const pr=byId['promo-calabresa'].promo,off=Math.round((1-pr.price/pr.was)*100);
 $('#feat').innerHTML=`
 <button type="button" class="fc o" data-p="promo-calabresa"><span class="tag">−${off}% esta semana</span><h2>Calabresa Grande</h2><p>8 fatias, forno a lenha.</p><span class="pr"><s>de ${brl(pr.was)} por</s>${brl(pr.price)}</span><span class="go">Pedir agora</span><img class="pzi" src="img/m/calabresa.webp" alt="Pizza de calabresa" fetchpriority="high" decoding="async" width="480" height="480"></button>
-<button type="button" class="fc k" data-build="half"><span class="tag">Meio a meio</span><h2>Monte do seu jeito</h2><p>2 sabores, 6 tamanhos. Deslize cada metade.</p><span class="go">Começar</span><span class="halfs">${IMG('quatro-queijos')}${IMG('pepperoni')}</span></button>
+<button type="button" class="fc k" data-build="half"><span class="tag">Meio a meio</span><h2>Monte do seu jeito</h2><p>2 sabores, 5 tamanhos. Deslize cada metade.</p><span class="go">Começar</span><span class="halfs">${IMG('quatro-queijos')}${IMG('pepperoni')}</span></button>
 <button type="button" class="fc l" data-p="combo-familia"><span class="tag">Combo</span><h2>Família + 2&nbsp;L</h2><p>Pizza GG de até 2 sabores com refrigerante.</p><span class="pr">${brl(byId['combo-familia'].combo.price)}</span><span class="go">Ver combo</span><img class="pzi" src="img/m/quatro-queijos.webp" alt="Pizza quatro queijos" loading="lazy" decoding="async" width="480" height="480"></button>`;
 $('#feat').addEventListener('click',e=>{const c=e.target.closest('button');if(!c)return;if(c.dataset.build)openBuilder('calabresa',null,{half:true});else openBuilder(c.dataset.p)});
 
@@ -772,7 +771,7 @@ $('#tabs').innerHTML=CATS.map(([id,n],i)=>{const k=P.filter(p=>p.c===id).length;
   const stars='★★★★★'.split('').map((c,i)=>i<Math.floor(r)?c:'<i>★</i>').join('');
   const inner=`<span class="st" aria-hidden="true">${stars}</span><b>${String(g.rating).replace('.',',')}</b><small>${g.count?g.count+' avaliações no Google':'no Google'}${g.demo?' · exemplo':''}</small>`;
   el.outerHTML=g.url?`<a class="gg" id="gRate" href="${esc(g.url)}" target="_blank" rel="noopener" aria-label="Nota ${g.rating} de 5 no Google">${inner}</a>`:`<span class="gg" id="gRate" aria-label="Nota ${g.rating} de 5 no Google${g.demo?' (exemplo)':''}">${inner}</span>`})();
-const HINTS={veganas:'100% vegetal, com queijo e requeijão à base de plantas.',salgadas:'Toque para montar: 6 tamanhos, 1 ou 2 sabores, borda, massa e adicionais.',doces:'Para a sobremesa. Também dá para fazer meio a meio.',bordas:'Toque para montar uma pizza com a borda escolhida. Bordas doces aparecem nas pizzas doces.',bebidas:'Bem geladas.',combos:'Pizza + bebida por um preço fechado.',promos:'Ofertas válidas por tempo limitado.'};
+const HINTS={veganas:'100% vegetal, com queijo e requeijão à base de plantas.',salgadas:'Toque para montar: 5 tamanhos, 1 ou 2 sabores, borda, massa e adicionais.',doces:'Para a sobremesa. Também dá para fazer meio a meio.',bordas:'Toque para montar uma pizza com a borda escolhida. Bordas doces aparecem nas pizzas doces.',bebidas:'Bem geladas.',combos:'Pizza + bebida por um preço fechado.',promos:'Ofertas válidas por tempo limitado.'};
 const GRID=['salgadas','veganas','doces','bordas','bebidas','combos','promos'];
 function cardHTML(p){
   const pv=fromPrice(p),was=p.promo?.was;
@@ -1010,7 +1009,8 @@ $('#bAdd').onclick=()=>{
 };
 
 /* ======= sacola ======= */
-let cart=store.get('fm_cart',[]).filter(c=>byId[c.pid]&&(c.fl||[]).every(f=>byId[f]));
+const sizeOk=c=>kind(byId[c.pid])==='drink'||SIZES.some(z=>z.id===c.size);
+let cart=store.get('fm_cart',[]).filter(c=>byId[c.pid]&&(c.fl||[]).every(f=>byId[f])&&sizeOk(c));
 let coupon=store.get('fm_coupon','');
 let mode='entrega';
 function saveCart(){store.set('fm_cart',cart);store.set('fm_coupon',coupon);syncBag()}
@@ -1280,7 +1280,7 @@ function showDone(o,summary){
 $('#dNew').onclick=()=>{$('#done').classList.remove('on');unlockScroll(true);renderAgain()};
 /* ======= pedir de novo ======= */
 function lastOrder(){const l=store.get('fm_last',null);if(!l||!Array.isArray(l.items))return null;
-  const items=l.items.filter(c=>c&&byId[c.pid]&&(c.fl||[]).every(f=>byId[f]));return items.length?{...l,items}:null}
+  const items=l.items.filter(c=>c&&byId[c.pid]&&(c.fl||[]).every(f=>byId[f])&&sizeOk(c));return items.length?{...l,items}:null}
 function agoTxt(t){const d=Math.floor((Date.now()-t)/864e5);return d<=0?'hoje':d===1?'ontem':d<30?`há ${d} dias`:'há mais de um mês'}
 function renderAgain(){
   const l=lastOrder(),el=$('#again');if(!l||store.get('fm_again_off',0)===l.at){el.hidden=true;return}
