@@ -614,7 +614,7 @@ const BORDAS=[ // for = categorias de pizza em que a borda aparece
   {id:'catupiry',n:'Catupiry',p:[6,8,10,12,14],ph:'catupiry',for:['salgadas','doces']},
   {id:'cheddar',n:'Cheddar',p:[6,8,10,12,14],ph:'cheddar',for:['salgadas']},
   {id:'cream',n:'Cream cheese',p:[7,9,11,13,15],ph:'cream-cheese',for:['salgadas']},
-  {id:'veg',n:'Requeijão vegetal',p:[6,8,10,12,14],c:'oklch(0.94 0.03 100)',for:['veganas']},
+  {id:'veg',n:'Requeijão vegetal',p:[6,8,10,12,14],ph:'requeijao-vegetal',for:['veganas']},
   {id:'choco',n:'Chocolate',p:[6,8,10,12,14],ph:'chocolate',for:['doces']},
   {id:'ddl',n:'Doce de leite',p:[6,8,10,12,14],ph:'doce-de-leite',for:['doces']},
   {id:'goiabada',n:'Goiabada',p:[6,8,10,12,14],ph:'goiabada',for:['doces']}
@@ -672,6 +672,7 @@ const P=[
   {id:'b-catupiry',c:'bordas',n:'Borda de Catupiry',d:'O clássico cremoso. Vai bem com salgadas e doces.',bph:'catupiry',borda:'catupiry',b:'Mais pedida'},
   {id:'b-cheddar',c:'bordas',n:'Borda de Cheddar',d:'Cheddar derretido em toda a volta.',bph:'cheddar',borda:'cheddar'},
   {id:'b-cream',c:'bordas',n:'Borda de Cream Cheese',d:'Suave e levemente ácida, combina com as salgadas.',bph:'cream-cheese',borda:'cream'},
+  {id:'b-veg',c:'bordas',n:'Borda de Requeijão Vegetal',d:'Cremosa e 100% vegetal, para as pizzas veganas.',bph:'requeijao-vegetal',borda:'veg',b:'Vegana'},
   {id:'b-choco',c:'bordas',n:'Borda de Chocolate',d:'Para fechar com uma pizza doce.',bph:'chocolate',borda:'choco'},
   {id:'b-ddl',c:'bordas',n:'Borda de Doce de Leite',d:'Cremosa e bem docinha, para pizzas doces.',bph:'doce-de-leite',borda:'ddl'},
   {id:'b-goiabada',c:'bordas',n:'Borda de Goiabada',d:'Combina com Romeu e Julieta.',bph:'goiabada',borda:'goiabada'},
@@ -797,7 +798,7 @@ const HINTS={veganas:'100% vegetal, com queijo e requeijão à base de plantas.'
 const GRID=['salgadas','veganas','doces','bordas','bebidas','combos','promos'];
 function cardHTML(p){
   const pv=fromPrice(p),was=p.promo?.was;
-  const badge=OFF.has(p.id)?`<span class="badge soldout">Indisponível</span>`:p.b?`<span class="badge ${p.hot?'hot':p.c==='veganas'?'veg':''}">${p.b}</span>`:'';
+  const badge=OFF.has(p.id)?`<span class="badge soldout">Indisponível</span>`:p.b?`<span class="badge ${p.hot?'hot':(p.c==='veganas'||p.b==='Vegana')?'veg':''}">${p.b}</span>`:'';
   const priceHTML=`<div><small>${p.price||p.promo||p.combo?'':'a partir de'}</small>${was?`<s>${brl(was)}</s> `:''}<b>${brl(pv)}</b></div>`;
   const plus=`<span class="add" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>`;
   const off=OFF.has(p.id);
@@ -879,7 +880,7 @@ function openBuilder(pid,edit,o={}){
     if(p.c==='doces')B.size='m';
     if(p.combo){B.size=p.combo.size;B.opt=p.combo.drink[0];B.fl=['calabresa']}
     if(p.promo){B.size=p.promo.size;B.fl=[p.promo.flavor]}
-    if(p.borda){B.borda=p.borda;const sw=!BORDAS.find(b=>b.id===p.borda).for.includes('salgadas');B.fl=[sw?'choc-morango':'calabresa'];if(sw)B.size='m'}
+    if(p.borda){B.borda=p.borda;const fo=BORDAS.find(b=>b.id===p.borda).for,sw=!fo.includes('salgadas');B.fl=[fo.includes('salgadas')?'calabresa':fo.includes('doces')?'choc-morango':'vegana-palmito'];if(sw)B.size='m'}
     if(p.opts)B.opt=p.opts[0];
     if(p.vol)B.opt=(p.vol.find(v=>!OFF.has(p.id+':'+v.id))||p.vol[0]).id;
     if(o.half){B.n=2;B.fl=['calabresa','quatro-queijos'];B.pid='calabresa'}
