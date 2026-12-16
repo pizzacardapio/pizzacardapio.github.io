@@ -584,7 +584,7 @@ footer a,footer span{display:inline-flex;align-items:center;min-height:44px}
 @supports not (aspect-ratio:1/1){.card>.ph{height:0;padding-bottom:100%}}
 </style>
 <script>
-{
+(function(){
 /* ======= CONFIGURAÇÃO DA LOJA (edite aqui) ======= */
 const STORE={
   // Selo de avaliação do Google: use a nota real do Perfil da Empresa. Deixe rating:null para esconder.
@@ -1341,7 +1341,7 @@ window.addEventListener('hashchange',legal);
 document.querySelectorAll('footer a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();history.replaceState(null,'','#'+a.getAttribute('href').slice(1));legal()}));
 renderMenu();syncBag();legal();
 loadAvail();setInterval(()=>{if(!document.hidden)loadAvail()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadAvail()});
-}
+})();
 </script>
 </body>
 </html>
