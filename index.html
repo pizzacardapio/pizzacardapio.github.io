@@ -9,6 +9,7 @@
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://pizzacardapio.github.io/">
 <meta name="theme-color" content="#ffffff">
+<script>window.__errs=[];window.addEventListener('error',function(e){var m=(e.message||'erro')+' @'+(e.lineno||'?')+':'+(e.colno||'?');window.__errs.push(m);var b=document.getElementById('jsErr');if(!b&&document.body){b=document.createElement('div');b.id='jsErr';b.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;background:#73061a;color:#fff;font:13px/1.4 system-ui;padding:10px 12px;border-radius:12px';document.body.appendChild(b)}if(b)b.textContent='Erro no cardápio: '+window.__errs.join(' | ')});</script>
 <script>try{if(localStorage.getItem('fm_theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Pizza Delivery · Peça pelo WhatsApp">
@@ -30,20 +31,22 @@
 :root{color-scheme:light dark;
 /* paleta: vermelho #BF2626 (ação), vermelho-tomate #C43225 (toque), laranja #F29E38 e mostarda #F2B138 (acentos pontuais), vinho #73061A (profundidade) */
 --red:oklch(0.524 0.189 26.7);--tomato:oklch(0.543 0.185 29.5);--orange:oklch(0.767 0.149 66.6);--mustard:oklch(0.802 0.149 78.4);--wine:oklch(0.355 0.138 20.6);
---bg:light-dark(oklch(1 0 0),oklch(0.17 0.012 20));
---sf:light-dark(oklch(1 0 0),oklch(0.225 0.014 20));
---sf2:light-dark(oklch(0.968 0.006 30),oklch(0.28 0.016 20));
---ink:light-dark(oklch(0.21 0.02 20),oklch(0.97 0.004 30));
---mut:light-dark(oklch(0.48 0.018 25),oklch(0.74 0.012 30));
---or:light-dark(var(--red),oklch(0.62 0.19 27));
---or-deep:light-dark(var(--wine),oklch(0.45 0.15 20));
---or-soft:light-dark(oklch(0.965 0.022 30),oklch(0.31 0.07 22));
+--bg:oklch(1 0 0);
+--sf:oklch(1 0 0);
+--sf2:oklch(0.968 0.006 30);
+--ink:oklch(0.21 0.02 20);
+--mut:oklch(0.48 0.018 25);
+--or:var(--red);
+--or-deep:var(--wine);
+--or-soft:oklch(0.965 0.022 30);
 --on-or:oklch(1 0 0);
 --bar:var(--or);
---basil:light-dark(oklch(0.5 0.13 150),oklch(0.76 0.14 150));
---line:light-dark(oklch(0.21 0.02 20 / .1),oklch(0.97 0.004 30 / .12));
+--basil:oklch(0.5 0.13 150);
+--line:oklch(0.21 0.02 20 / .1);
 --r:22px;--hd:"Barlow Condensed",system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=dark]{--bg:oklch(0.17 0.012 20);--sf:oklch(0.225 0.014 20);--sf2:oklch(0.28 0.016 20);--ink:oklch(0.97 0.004 30);--mut:oklch(0.74 0.012 30);--or:oklch(0.62 0.19 27);--or-deep:oklch(0.45 0.15 20);--or-soft:oklch(0.31 0.07 22);--basil:oklch(0.76 0.14 150);--line:oklch(0.97 0.004 30 / .12);}
+@supports not (color:oklch(0.5 0.1 20)){:root{--red:rgb(191 38 38);--tomato:rgb(196 50 37);--orange:rgb(242 158 57);--mustard:rgb(242 177 57);--wine:rgb(115 6 26);--bg:rgb(255 255 255);--sf:rgb(255 255 255);--sf2:rgb(248 243 242);--ink:rgb(33 21 20);--mut:rgb(104 90 88);--or-soft:rgb(255 238 235);--on-or:rgb(255 255 255);--basil:rgb(19 119 56);--line:rgb(33 21 20 / .1);}:root[data-theme=dark]{--bg:rgb(20 13 13);--sf:rgb(34 25 25);--sf2:rgb(48 38 38);--ink:rgb(248 244 243);--mut:rgb(178 168 166);--or:rgb(226 73 66);--or-deep:rgb(151 36 48);--or-soft:rgb(78 32 32);--basil:rgb(104 202 128);--line:rgb(248 244 243 / .12);}}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 h1,h2,h3{font-family:var(--hd);line-height:1.05;margin:0}
@@ -54,6 +57,9 @@ button{cursor:pointer}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
+
+:root[data-theme=dark] .fg .esp{color:var(--orange)}
+input[type=search]{-webkit-appearance:none;appearance:none}input[type=search]::-webkit-search-decoration,input[type=search]::-webkit-search-results-decoration{display:none}
 </style>
 </head>
 <body>
@@ -293,7 +299,7 @@ label.f{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
 .fg b{display:block;font-weight:600;font-size:13.5px;line-height:1.2}
 .fg small{color:var(--mut);font-size:12px}
 .fg[aria-pressed=true]{background:var(--or-soft)}
-.fg .esp{display:block;font-size:11px;color:light-dark(oklch(0.55 0.15 55),var(--orange));font-weight:700}
+.fg .esp{display:block;font-size:11px;color:oklch(0.55 0.15 55);font-weight:700}
 /* ícones redondos de adicionais */
 .tops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px}
 @media(min-width:520px){.tops{grid-template-columns:repeat(4,minmax(0,1fr))}}
