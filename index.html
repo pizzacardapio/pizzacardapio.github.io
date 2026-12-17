@@ -868,10 +868,22 @@ let lastFocus;
 let lockY=0,locked=false;
 function lockScroll(){if(locked)return;locked=true;lockY=window.scrollY;Object.assign(document.body.style,{position:'fixed',top:-lockY+'px',left:'0',right:'0',overflow:'hidden'})}
 function unlockScroll(toTop){if(!locked)return;locked=false;Object.assign(document.body.style,{position:'',top:'',left:'',right:'',overflow:''});window.scrollTo(0,toTop?0:lockY)}
-function openOv(id){lastFocus=document.activeElement;const o=$(id);o.classList.add('on');lockScroll();setTimeout(()=>o.querySelector('.x')?.focus({preventScroll:true}),60)}
-function closeOv(id){$(id).classList.remove('on');if(!document.querySelector('.ov.on')&&!$('#done').classList.contains('on'))unlockScroll();lastFocus?.focus?.({preventScroll:true})}
-document.querySelectorAll('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-close]'))closeOv('#'+o.id)}));
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){const o=[...document.querySelectorAll('.ov.on')].pop();if(o)closeOv('#'+o.id)}});
+/* histórico: cada janela aberta ganha uma entrada, para o botão voltar do celular fechar a janela em vez de sair do site */
+let stale=0,backFor=null;
+const topOv=()=>[...document.querySelectorAll('.ov.on')].pop();
+function pushH(id){try{history.pushState({ov:id},'')}catch(e){}}
+function userClose(id){const t=topOv();if(t&&'#'+t.id===id&&history.state&&history.state.ov){backFor=id;history.back()}else closeOv(id)}
+addEventListener('popstate',()=>{
+  if(backFor){const id=backFor;backFor=null;if($(id).classList.contains('on'))popClose(id);return}
+  if($('#done').classList.contains('on')){closeDone(true);return}
+  const t=topOv();if(t){popClose('#'+t.id);return}
+  if(stale>0){stale--;history.back()}
+});
+function popClose(id){closeOv(id,true);if(id==='#ovK'){renderCart();$('#ovC').classList.add('on');lockScroll()}}
+function openOv(id){lastFocus=document.activeElement;const o=$(id);if(!o.classList.contains('on'))pushH(id);o.classList.add('on');lockScroll();setTimeout(()=>o.querySelector('.x')?.focus({preventScroll:true}),60)}
+function closeOv(id,fromPop){const o=$(id);if(!fromPop&&o.classList.contains('on'))stale++;o.classList.remove('on');if(!document.querySelector('.ov.on')&&!$('#done').classList.contains('on'))unlockScroll();lastFocus?.focus?.({preventScroll:true})}
+document.querySelectorAll('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-close]'))userClose('#'+o.id)}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const o=topOv();if(o)userClose('#'+o.id)}});
 
 /* ======= montagem ======= */
 let B=null;
@@ -1130,8 +1142,8 @@ $('#cBody').addEventListener('click',e=>{
   saveCart();renderCart();
 });
 $('#cBody').addEventListener('keydown',e=>{if(e.target.id==='cCup'&&e.key==='Enter'){e.preventDefault();$('#cCupBtn').click()}});
-$('#cGo').onclick=()=>{closeOv('#ovC');renderCheckout();openOv('#ovK')};
-$('#kBack').onclick=()=>{closeOv('#ovK');renderCart();openOv('#ovC')};
+$('#cGo').onclick=()=>{closeOv('#ovC',true);renderCheckout();openOv('#ovK')};
+$('#kBack').onclick=()=>userClose('#ovK');
 
 /* ======= checkout ======= */
 const cust=store.get('fm_cust',{});
@@ -1306,10 +1318,11 @@ function showDone(o,summary){
   $('#dSum').innerHTML=cart.map(c=>{const x=lines(c);return `<div><span>${c.qty}x ${esc(x.title)}${x.out.length?`<br><small style="color:var(--mut)">${esc(x.out.join(' · '))}</small>`:''}</span><span>${brl(c.unit*c.qty)}</span></div>`}).join('')+summary.replace(/<div><span>Subtotal<\/span>.*?<\/div>/,'');
   $('#dWa').href=`https://wa.me/${STORE.whatsapp}?text=${encodeURIComponent(`Olá! Quero acompanhar meu pedido #${o.no}.`)}`;
   $('#dResend').href=`https://wa.me/${STORE.whatsapp}?text=${encodeURIComponent(o.msg)}`;
-  const d=$('#done');d.classList.remove('on');void d.offsetWidth;d.classList.add('on');lockScroll();$('#dTitle').focus({preventScroll:true});
+  const d=$('#done');if(!d.classList.contains('on'))pushH('done');d.classList.remove('on');void d.offsetWidth;d.classList.add('on');lockScroll();$('#dTitle').focus({preventScroll:true});
   cart=[];coupon='';saveCart();CUR=null;
 }
-$('#dNew').onclick=()=>{$('#done').classList.remove('on');unlockScroll(true);renderAgain()};
+function closeDone(fromPop){if(!fromPop)stale++;$('#done').classList.remove('on');unlockScroll(true);renderAgain()}
+$('#dNew').onclick=()=>closeDone(false);
 /* ======= pedir de novo ======= */
 function lastOrder(){const l=store.get('fm_last',null);if(!l||!Array.isArray(l.items))return null;
   const items=l.items.filter(c=>c&&byId[c.pid]&&(c.fl||[]).every(f=>byId[f])&&sizeOk(c));return items.length?{...l,items}:null}
