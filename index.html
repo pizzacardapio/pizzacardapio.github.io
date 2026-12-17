@@ -922,7 +922,18 @@ function unitPrice(st){
   const ad=Object.keys(st.adds).filter(k=>st.adds[k]).reduce((s,k)=>s+(list.find(a=>a.id===k)?.p[i]||0),0);
   return Math.round((base+bd+ad)*100)/100;
 }
-const flavorVis=(f,small)=>f?(f.img?IMG(f.img,`Pizza ${f.n}`,{full:!small}):`<div class="art" style="--t1:${f.art[0]};--t2:${f.art[1]}"></div>`):'';
+/* montagem: miniatura (já em cache dos cards) por baixo, foto grande por cima, sem carregamento adiado */
+const STAGEIMG=f=>`<img class="pzi lo" src="img/${T(f.img)}.webp" alt="" decoding="async" width="340" height="340"><img class="pzi" src="img/${f.img}.webp" alt="Pizza ${esc(f.n)}" decoding="async" fetchpriority="high" width="640" height="640">`;
+const PRE=new Set();
+function preImg(src){if(PRE.has(src))return Promise.resolve();PRE.add(src);return new Promise(r=>{const i=new Image();i.decoding='async';i.onload=i.onerror=()=>r();i.src=src})}
+function preloadAround(){
+  if(!B||kind(byId[B.pid])==='drink')return;
+  const pool=poolOf(B).filter(x=>x.img),near=[],far=[];
+  [0,1].forEach(i=>{const id=B.fl[i];if(!id)return;const k=pool.findIndex(x=>x.id===id);if(k<0)return;
+    const at=d=>`img/${pool[(k+d+pool.length*3)%pool.length].img}.webp`;near.push(at(1),at(-1));far.push(at(2),at(-2))});
+  Promise.all(near.map(preImg)).then(()=>far.forEach(preImg));
+}
+const flavorVis=(f,small)=>f?(f.img?(small?IMG(f.img,`Pizza ${f.n}`):STAGEIMG(f)):`<div class="art" style="--t1:${f.art[0]};--t2:${f.art[1]}"></div>`):'';
 function stageHTML(anim){
   const st=B,p=byId[st.pid],two=st.n===2,f=[byId[st.fl[0]],byId[st.fl[1]]];
   const lockFlavor=!!p.promo;
@@ -983,7 +994,7 @@ function renderBuilder(anim){
   h+=`<div class="grp"><div class="grp-h"><h3>Alguma observação?</h3><span class="req">opcional</span></div><label class="sr" for="bObs">Observação</label><textarea id="bObs" maxlength="140" placeholder="${kind(p)==='drink'?'Ex.: bem gelada, sem gelo':'Ex.: tirar cebola, bem assada'}">${esc(st.obs)}</textarea></div>`;
   $('#bBody').innerHTML=h;
   if(anim==='open'){const sel=document.querySelector('#bBody .bc[aria-pressed=true]');if(sel&&sel.dataset.borda)sel.parentElement.scrollLeft=sel.offsetLeft-16}
-  bindSwipe();syncFoot();
+  bindSwipe();setTimeout(preloadAround,60);syncFoot();
 }
 function rerender(anim){const b=$('#bBody'),y=b.scrollTop;renderBuilder(anim);b.scrollTop=y}
 function valid(){const p=byId[B.pid];if(kind(p)==='drink')return!!B.opt;return B.fl.slice(0,B.n).filter(Boolean).length===B.n}
