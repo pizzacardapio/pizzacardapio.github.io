@@ -1,0 +1,31 @@
+{
+  "name": "Pizza Delivery · Cardápio",
+  "short_name": "Pizza Delivery",
+  "description": "Monte sua pizza, escolha meio a meio, borda e bebida, e envie o pedido pelo WhatsApp.",
+  "id": "./",
+  "start_url": "./?origem=app",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "categories": ["food", "shopping"],
+  "icons": [
+    { "src": "img/icon-192-app.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "img/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Montar meio a meio", "short_name": "Meio a meio", "url": "./?montar=meio", "icons": [{ "src": "img/icon-192-app.png", "sizes": "192x192" }] },
+    { "name": "Ver promoções", "short_name": "Promoções", "url": "./#promos", "icons": [{ "src": "img/icon-192-app.png", "sizes": "192x192" }] },
+    { "name": "Bebidas", "url": "./#bebidas", "icons": [{ "src": "img/icon-192-app.png", "sizes": "192x192" }] }
+  ],
+  "screenshots": [
+    { "src": "img/screens/cardapio.jpg", "sizes": "780x1688", "type": "image/jpeg", "form_factor": "narrow", "label": "Cardápio com destaques e categorias" },
+    { "src": "img/screens/montagem.jpg", "sizes": "780x1688", "type": "image/jpeg", "form_factor": "narrow", "label": "Montagem da pizza meio a meio" },
+    { "src": "img/screens/desktop.jpg", "sizes": "1280x800", "type": "image/jpeg", "form_factor": "wide", "label": "Cardápio no computador" }
+  ]
+}
