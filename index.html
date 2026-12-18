@@ -1585,12 +1585,13 @@ syncHead();syncCup();$('#minOrder').textContent=brl(STORE.minOrder).replace(',00
 if('IntersectionObserver' in window){new IntersectionObserver(([en])=>document.body.classList.toggle('stuck',!en.isIntersecting&&en.boundingClientRect.top<0),{threshold:0}).observe($('#storeId'))}
 
 /* ======= PWA: service worker, instalação e atalhos ======= */
-if('serviceWorker' in navigator&&location.protocol!=='file:'){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+const isFramed=(()=>{try{return window.top!==window.self}catch(e){return true}})();
+if(!isFramed&&navigator.serviceWorker&&location.protocol!=='file:'){addEventListener('load',()=>{try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}})}
 const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const ua=navigator.userAgent,isIOS=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 let deferredPrompt=null;
 const instOff=()=>{const t=store.get('fm_inst_off',0);return t&&Date.now()-t<14*864e5};
-function canInstall(){return !isStandalone()&&(deferredPrompt||isIOS)}
+function canInstall(){return !isFramed&&!isStandalone()&&(deferredPrompt||isIOS)}
 function syncInstall(){const ok=canInstall();$('#inst').hidden=!ok||instOff();$('#dInst').hidden=!ok}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;syncInstall()});
 addEventListener('appinstalled',()=>{deferredPrompt=null;syncInstall();track('pwa_installed',{});toast('App instalado. Ele já está na sua tela inicial.')});
