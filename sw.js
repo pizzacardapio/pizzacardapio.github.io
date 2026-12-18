@@ -1,6 +1,6 @@
 /* Service worker do cardápio: abre rápido e funciona sem internet.
    Ao publicar uma versão nova, troque o número abaixo. */
-const VERSION = 'v2-2026-12-18';
+const VERSION = 'v3-2026-12-18';
 const SHELL = `shell-${VERSION}`;
 const IMGS = 'imgs-v1';
 const FONTS = 'fonts-v1';
