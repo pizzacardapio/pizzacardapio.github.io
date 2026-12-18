@@ -763,10 +763,14 @@ footer .about{display:block;padding-bottom:6px}footer .about p{margin:0 0 6px}
 </style>
 <style>
 /* capa: faixa vermelha sólida */
-.cover{height:clamp(96px,26vw,140px);background:var(--red)}
+.cover{height:calc(50px + env(safe-area-inset-top));background:var(--red)}
+.cover .cv-act{top:calc(env(safe-area-inset-top) + 7px);gap:6px}
+.cover .cbtn{width:36px;height:36px}
+.id{margin-top:-28px}
+.av{width:76px;height:76px}
 .cover::after,.cover::before{display:none}
 :root[data-theme=dark] .cover{background:var(--or-deep)}
-@media(min-width:1024px){.cover{height:150px}}
+@media(min-width:1024px){.cover{height:100px}.cover .cv-act{top:12px}.cover .cbtn{width:40px;height:40px}.id{margin-top:-40px}.av{width:96px;height:96px}}
 </style>
 <script>
 (function(){
