@@ -1,6 +1,6 @@
 /* Service worker do cardápio: abre rápido e funciona sem internet.
    Ao publicar uma versão nova, troque o número abaixo. */
-const VERSION = 'v1-2026-12-18';
+const VERSION = 'v2-2026-12-18';
 const SHELL = `shell-${VERSION}`;
 const IMGS = 'imgs-v1';
 const FONTS = 'fonts-v1';
@@ -11,7 +11,7 @@ const PRECACHE = [
   'index.html',
   'manifest.webmanifest',
   'disponibilidade.json',
-  'img/logo.webp',
+  'img/logo-mark.svg',
   'img/icon-192.png',
   'img/icon-192-app.png',
   'img/favicon-48.png',
